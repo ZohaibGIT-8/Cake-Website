@@ -1,0 +1,135 @@
+/* CSS Design System for Sweet Fantasy Bakery */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@400;700&display=swap');
+
+:root {
+    --primary-pink: #ffb7c5;
+    --soft-pink: #ffe4e8;
+    --deep-pink: #ff8fa3;
+    --peach: #ffdab9;
+    --lavender: #e6e6fa;
+    --cream: #fffaf0;
+    --text-color: #5d4a4a;
+    --white: #ffffff;
+    --shadow-color: rgba(255, 183, 197, 0.3);
+    --transition: all 0.3s ease;
+}
+
+body {
+    background-color: var(--cream);
+    color: var(--text-color);
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, .navbar-brand {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+}
+
+.script-font {
+    font-family: 'Dancing Script', cursive;
+}
+
+/* Custom Utilities */
+.bg-pastel-pink { background-color: var(--soft-pink); }
+.text-pink { color: var(--deep-pink); }
+
+/* Buttons */
+.btn-cute {
+    background-color: var(--primary-pink);
+    color: var(--white);
+    border: none;
+    border-radius: 50px;
+    padding: 12px 30px;
+    font-weight: 600;
+    box-shadow: 0 4px 15px var(--shadow-color);
+    transition: var(--transition);
+}
+
+.btn-cute:hover {
+    background-color: var(--deep-pink);
+    color: var(--white);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px var(--shadow-color);
+}
+
+.btn-outline-cute {
+    border: 2px solid var(--primary-pink);
+    color: var(--deep-pink);
+    border-radius: 50px;
+    padding: 10px 25px;
+    transition: var(--transition);
+}
+
+.btn-outline-cute:hover {
+    background-color: var(--primary-pink);
+    color: white;
+}
+
+/* Navbar */
+.navbar {
+    background-color: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--soft-pink);
+}
+
+.nav-link {
+    color: var(--text-color);
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.nav-link:hover {
+    color: var(--deep-pink) !important;
+}
+
+/* Cards */
+.cake-card {
+    background: white;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: var(--transition);
+}
+
+.cake-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px var(--shadow-color);
+}
+
+.cake-card img {
+    height: 250px;
+    object-fit: cover;
+}
+
+/* Decorations */
+.sprinkles::before {
+    content: "✨";
+    margin-right: 5px;
+}
+
+.bow::after {
+    content: "🎀";
+    margin-left: 5px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 1s ease forwards;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+.floating {
+    animation: float 3s ease-in-out infinite;
+}
